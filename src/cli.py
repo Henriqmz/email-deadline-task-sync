@@ -4,14 +4,20 @@ import argparse
 from datetime import date
 
 from .parser import parse_notification
+from .server import run_studio
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Email Deadline & Business Days Task Sync")
     parser.add_argument("--demo", action="store_true", help="Processa notificações sintéticas de demonstração")
+    parser.add_argument("--serve", action="store_true", help="Inicia o estúdio web de cálculo de prazos")
+    parser.add_argument("--port", type=int, default=8024, help="Porta do estúdio web (padrão: 8024)")
     args = parser.parse_args()
+    if args.serve:
+        run_studio(port=args.port)
+        return
     if not args.demo:
-        print("Use --demo para testar o parser e o cálculo de dias úteis.")
+        print("Use --demo para testar no terminal ou --serve para abrir o painel web.")
         return
 
     samples = [

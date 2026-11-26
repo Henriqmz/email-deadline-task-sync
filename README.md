@@ -1,6 +1,8 @@
 # Email Deadline & Business Days Task Sync
 
-Automação em Python para leitura de notificações estruturadas (e-mails/alertas de sistemas externos), extração de códigos de protocolo e prazos, **cálculo exato de vencimentos em dias úteis (excluindo finais de semana e feriados nacionais/regionais)** e criação idempotente de tarefas em gerenciadores como TickTick, Todoist ou CRM.
+![Interface Email Deadline Sync](docs/preview.png)
+
+Automação + **Estúdio Web Interativo (`--serve`)** em Python para leitura de notificações estruturadas (e-mails/alertas de sistemas externos), extração de códigos de protocolo e prazos, **cálculo exato de vencimentos em dias úteis (excluindo finais de semana e feriados nacionais/regionais)** e criação idempotente de tarefas.
 
 ## Recursos
 
@@ -11,6 +13,7 @@ Automação em Python para leitura de notificações estruturadas (e-mails/alert
 ## Como Executar
 
 ```bash
-python -m src.cli --demo
+python -m src.cli --serve   # Abre o Estúdio Web em http://127.0.0.1:8024
+python -m src.cli --demo    # Executa via CLI
 pytest -v
 ```
